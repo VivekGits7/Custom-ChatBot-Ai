@@ -251,7 +251,7 @@ async def Console_log_Print(Response: QueryResponse, query: str):
     summary="Delete query response",
     description="Delete a query response and all associated YouTube videos"
 )
-async def delete_response(response_id: str, db: Session = Depends(get_db)):
+async def delete_response_by_id(response_id: str, db: Session = Depends(get_db)):
     """Delete a specific query response by ID."""
     try:
         log.info("🗑️ Attempting to delete response...")
@@ -281,7 +281,7 @@ async def delete_response(response_id: str, db: Session = Depends(get_db)):
     summary="Get query response",
     description="Retrieve a specific query response by ID"
 )
-async def get_response(response_id: str, db: Session = Depends(get_db)):
+async def get_response_by_id(response_id: str, db: Session = Depends(get_db)):
     """Get a specific query response by ID."""
     try:
         log.info("🔍 Retrieving response...")
@@ -304,7 +304,7 @@ async def get_response(response_id: str, db: Session = Depends(get_db)):
 
 
 @router.get(
-    "/responses",
+    "/all-responses",
     status_code=status.HTTP_200_OK,
     summary="Get all query responses",
     description="Retrieve all query responses with pagination"
@@ -356,30 +356,6 @@ async def get_response(response_id: str, db: Session = Depends(get_db)):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to retrieve response: {str(e)}"
-        )
-
-
-@router.get(
-    "/responses",
-    status_code=status.HTTP_200_OK,
-    summary="Get all query responses",
-    description="Retrieve all query responses with pagination"
-)
-async def get_all_responses_endpoint(db: Session = Depends(get_db)):
-    """Get all query responses with pagination."""
-    try:
-        responses = get_all_responses(db)
-
-        return {
-            "total": len(responses),
-            "responses": responses
-        }
-
-    except Exception as e:
-        log.error(f"❌ Failed to retrieve responses: {e}")
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to retrieve responses: {str(e)}"
         )
 
 

@@ -49,7 +49,7 @@ class QueryResponseDB(Base):
     answer = Column(Text, nullable=False)
     relevant_questions = Column(JSONB, nullable=False)  # Store as JSONB array
     youtube_videos = Column(JSONB, nullable=False)  # Store as JSONB array
-    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False) # pyright: ignore[reportDeprecated]
 
     # Relationship back to entry form
     entry_form = relationship("EntryFormDB", back_populates="query_responses")
