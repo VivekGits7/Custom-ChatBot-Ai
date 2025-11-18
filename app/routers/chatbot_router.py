@@ -360,7 +360,7 @@ async def get_response(response_id: str, db: Session = Depends(get_db)):
 
 
 @router.get(
-    "/responses",
+    "/all-responses",
     status_code=status.HTTP_200_OK,
     summary="Get all query responses",
     description="Retrieve all query responses with pagination"

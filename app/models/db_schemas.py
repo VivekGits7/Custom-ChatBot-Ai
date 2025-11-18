@@ -18,6 +18,7 @@ class EntryFormDB(Base):
 
     id = Column(String(8), primary_key=True, index=True)
     name = Column(String(255), nullable=False)
+    phone = Column(String(15), nullable=False)
     email = Column(String(255), nullable=False, index=True)
     type = Column(SQLEnum(EntryTypeEnum), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)

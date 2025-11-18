@@ -10,7 +10,7 @@ log = get_logger(__name__)
 
 OPENAI_KEY = settings.OPENAI_API_KEY
 
-client =OpenAI(api_key=OPENAI_KEY)
+client = OpenAI(api_key=OPENAI_KEY)
 
 def Extract_Json(response):
     try:

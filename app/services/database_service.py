@@ -41,6 +41,7 @@ async def create_entry_form(db: Session, form_data: EntryForm) -> Optional[Entry
             return EntryFormResponse(
                 id=existing_entry.id,
                 name=existing_entry.name,
+                phone=existing_entry.phone,
                 email=existing_entry.email,
                 type=existing_entry.type,
                 created_at=existing_entry.created_at.isoformat()
@@ -60,6 +61,7 @@ async def create_entry_form(db: Session, form_data: EntryForm) -> Optional[Entry
         db_entry = EntryFormDB(
             id=entry_id,
             name=form_data.name,
+            phone=form_data.phone,
             email=form_data.email,
             type=form_data.type
         )
@@ -73,6 +75,7 @@ async def create_entry_form(db: Session, form_data: EntryForm) -> Optional[Entry
         return EntryFormResponse(
             id=db_entry.id,
             name=db_entry.name,
+            phone=db_entry.phone,
             email=db_entry.email,
             type=db_entry.type,
             created_at=db_entry.created_at.isoformat()

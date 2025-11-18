@@ -20,6 +20,7 @@ class VideoLink(BaseModel):
 class EntryForm(BaseModel):
     """Input model for user entry form."""
     name: str = Field(..., description="User's name", min_length=1, max_length=255)
+    phone: str = Field(..., description="User's phone number", min_length=7, max_length=15)
     email: EmailStr = Field(..., description="User's email address")
     type: EntryTypeEnum = Field(..., description="Type of entry")
 
@@ -28,6 +29,7 @@ class EntryFormResponse(BaseModel):
     """Response model for entry form."""
     id: str = Field(..., description="Unique identifier for the entry (8 characters)")
     name: str
+    phone: str
     email: str
     type: EntryTypeEnum
     created_at: str
